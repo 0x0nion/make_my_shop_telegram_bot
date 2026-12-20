@@ -18,6 +18,7 @@ from shopcrm_core.services.warehouse_service import WarehouseService
 from shopcrm_bot.handlers.client.cart.render_cart import render_cart
 from shopcrm_bot.locales import Locale
 from shopcrm_bot.services.notification_service import notify_admins_about_new_order
+from shopcrm_bot.services.web_catalog import get_web_catalog_url
 from shopcrm_bot.states.user_states import UserState
 from shopcrm_bot.ui import UIManager
 
@@ -242,5 +243,6 @@ async def checkout_order(
         reply_markup=kb.get_main_kb(
             orders=orders_count,
             cart=cart_count,
+            web_url=get_web_catalog_url(updated_user),
         ),
     )

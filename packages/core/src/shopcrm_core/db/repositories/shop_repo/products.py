@@ -35,6 +35,14 @@ class ShopProductsMixin:
             self._get_visible_condition()
         )
 
+    async def get_all_visible_products(self) -> list[Product]:
+        """Получить все видимые товары (активные и с остатком > 0) по возрастанию ID."""
+        logger.info("Fetching all visible shop products")
+        return await self._product_repo.get_all(
+            self._get_visible_condition(),
+            order_by=Product.id.asc()
+        )
+
     async def get_product_by_id(self, product_id: int) -> Product | None:
         """Получить товар по ID."""
         logger.info(f"Fetching shop product id={product_id}")

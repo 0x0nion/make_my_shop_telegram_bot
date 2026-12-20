@@ -30,3 +30,11 @@ class ShopCategoriesMixin:
             Category.is_active.is_not(False),  # Учитывает True и старые записи (NULL)
             order_by=Category.id.asc()
         )
+
+    async def get_all_active_categories(self) -> list[Category]:
+        """Получить все активные категории (все уровни иерархии) по возрастанию ID."""
+        logger.info("Fetching all active shop categories")
+        return await self._category_repo.get_all(
+            Category.is_active.is_not(False),
+            order_by=Category.id.asc()
+        )

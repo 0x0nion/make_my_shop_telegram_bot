@@ -1,0 +1,21 @@
+[project]
+name = "shopcrm-web"
+version = "0.2.0"
+description = "SHOPCRM web: public catalog (FastAPI, depends on shopcrm-core)"
+requires-python = ">=3.11"
+dependencies = [
+    "shopcrm-core",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "httpx>=0.27",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+shopcrm_web = ["static/*"]

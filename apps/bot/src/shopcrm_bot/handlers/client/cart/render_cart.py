@@ -7,6 +7,7 @@ from aiogram.types import CallbackQuery, Message
 from shopcrm_core.db.repositories.user_repo import UserRepository
 
 from shopcrm_bot.locales import Locale
+from shopcrm_bot.services.web_catalog import get_web_catalog_url
 from shopcrm_bot.ui import UIManager
 
 
@@ -24,7 +25,7 @@ async def render_cart(
         locale = Locale("en")
         kb_manager = locale.keyboards
         text = locale.get_text("client.cart_empty")
-        main_kb = kb_manager.get_main_kb(orders=0, cart=0)
+        main_kb = kb_manager.get_main_kb(orders=0, cart=0, web_url=get_web_catalog_url(None))
         await UIManager.show(
             event=event,
             text=text,
@@ -41,7 +42,9 @@ async def render_cart(
     # 2. Если корзина пуста
     if not user.cart:
         text = locale.get_text("client.cart_empty")
-        main_kb = kb_manager.get_main_kb(orders=user.active_orders_count, cart=0)
+        main_kb = kb_manager.get_main_kb(
+            orders=user.active_orders_count, cart=0, web_url=get_web_catalog_url(user)
+        )
 
         sent_msg = await UIManager.show(
             event=event,

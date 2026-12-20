@@ -9,17 +9,39 @@ from shopcrm_core.utils import format_price
 class ClientKeyboardsMixin:
     """Клиентские динамические клавиатуры."""
 
-    def get_main_kb(self, orders: int = 0, cart: int = 0) -> InlineKeyboardMarkup:
-        """Главное меню клиента со счетчиками заказов и корзины."""
+    def get_main_kb(
+        self,
+        orders: int = 0,
+        cart: int = 0,
+        web_url: str | None = None,
+    ) -> InlineKeyboardMarkup:
+        """Главное меню клиента со счетчиками заказов и корзины.
+
+        Если передан ``web_url`` — добавляет URL-кнопку «Веб-каталог»
+        (язык пользователя уже передан в query-параметре ``?lang=``).
+        """
         cart_str = f" ({cart})" if cart > 0 else ""
         orders_str = f" ({orders})" if orders > 0 else ""
 
-        return self.build(
+        markup = self.build(
             "client.user_main_menu",
             callbacks={"client_orders": "client_orders", "client_cart": "client_cart"},
+            exclude=["client_web"],
             orders=orders_str,
             cart=cart_str,
         )
+
+        if not web_url:
+            return markup
+
+        web_text = self.get_button_text(
+            "client.user_main_menu", "client_web", default="🌐 Web catalog"
+        )
+        builder = InlineKeyboardBuilder()
+        for row in markup.inline_keyboard:
+            builder.row(*row)
+        builder.row(InlineKeyboardButton(text=web_text, url=web_url))
+        return builder.as_markup()
 
     def get_orders_kb(
         self,

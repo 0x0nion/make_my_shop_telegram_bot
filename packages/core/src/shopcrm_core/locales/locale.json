@@ -2255,6 +2255,11 @@
             "en": "⚙️ Settings",
             "es": "⚙️ Ajustes",
             "ru": "⚙️ Настройки"
+          },
+          "client_web": {
+            "en": "🌐 Web catalog",
+            "es": "🌐 Catálogo web",
+            "ru": "🌐 Веб-каталог"
           }
         },
         "sizes": [

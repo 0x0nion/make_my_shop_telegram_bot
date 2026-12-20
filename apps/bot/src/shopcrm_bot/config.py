@@ -28,6 +28,10 @@ class Settings(CoreSettings):
     # on the product card. If empty, the button is hidden.
     MANAGER_URL: str = ""
 
+    # Base URL of the web catalog (e.g. https://shop.example.com).
+    # If empty, the "Web catalog" button in the client main menu is hidden.
+    WEB_APP_URL: str = ""
+
     # ==================== РАССЫЛКА (BROADCAST) ====================
     # Сколько часов «охлаждения» после отправки: пользователям, которым уже
     # присылали в этом окне, повторная рассылка не отправляется (анти-спам).

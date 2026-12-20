@@ -10,6 +10,7 @@ from shopcrm_core.db.repositories.user_repo import UserRepository
 
 from shopcrm_bot.handlers.admin.utils import SUPPORTED_LANGUAGES
 from shopcrm_bot.locales import Locale
+from shopcrm_bot.services.web_catalog import get_web_catalog_url
 from shopcrm_bot.ui import UIManager
 
 logger = logging.getLogger(__name__)
@@ -40,7 +41,11 @@ async def show_client_main_menu(
     cart_count = len(user.cart) if user and user.cart else 0
 
     kb = locale.keyboards
-    reply_markup = kb.get_main_kb(orders=orders_count, cart=cart_count)
+    reply_markup = kb.get_main_kb(
+        orders=orders_count,
+        cart=cart_count,
+        web_url=get_web_catalog_url(user),
+    )
 
     await UIManager.show(
         event=event,

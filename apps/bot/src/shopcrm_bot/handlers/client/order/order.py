@@ -15,6 +15,7 @@ from shopcrm_core.services.warehouse_service import WarehouseService
 from shopcrm_bot.handlers.client.order_reply import ClientReplyStates
 from shopcrm_bot.locales import Locale
 from shopcrm_bot.services.notification_service import notify_admins_about_cancellation
+from shopcrm_bot.services.web_catalog import get_web_catalog_url
 from shopcrm_bot.ui import UIManager
 
 logger = logging.getLogger(__name__)
@@ -56,6 +57,7 @@ async def _show_orders_page(
         reply_markup = kb_manager.get_main_kb(
             orders=user.active_orders_count,
             cart=len(getattr(user, "cart", []) or []),
+            web_url=get_web_catalog_url(user),
         )
     else:
         text = locale.get_text("client.user_orders_title")
